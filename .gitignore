@@ -1,6 +1,7 @@
-# Tout ignorer par défaut (repo escadron Odoo — uniquement la spec)
+# Tout ignorer par défaut (repo escadron Odoo — uniquement spec + présentation)
 *
 
 # Sauf ce qui est explicitement autorisé
 !.gitignore
 !README.md
+!presentation.md
