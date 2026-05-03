@@ -340,53 +340,519 @@ erDiagram
 
 ---
 
-## 8. Roadmap
 
-### ✅ Livré (Phases 1 à 6 — avril-mai 2026)
+## 8. 📧 Exemples de communications
 
-- Phase 1 : Site web Escadron clone (8 pages + 11 articles blog)
-- Phase 2 : Pipeline CRM complet + 18 templates email + facturation 50$/1500$
-- Phase 3 : Portails parent + coach + auto-onboarding
-- Phase 4 : Cron rappels facture saison T8a/T8b + escalade
-- Phase 5 : Routage SMS + consentement explicite
-- Phase 6 : Médical/urgence + 3 consentements séparés + upload documents + lien modify + liste d'attente avec auto-promotion FIFO
+Voici un aperçu visuel de chaque communication automatisée envoyée par le système. Toutes existent aussi en version EN (à activer dans Odoo).
 
-### 🔄 En cours / À configurer
+<style>
+/* Email + Invoice example boxes */
+.email-grid, .invoice-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+.email-box, .invoice-box {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  display: flex;
+  flex-direction: column;
+}
+.email-box-header, .invoice-box-header {
+  background: #f9fafb;
+  padding: 10px 14px;
+  border-bottom: 1px solid #e5e7eb;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.email-badge {
+  background: #0c477f;
+  color: #fff;
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+.email-box-title { flex: 1; }
+.email-box-name, .invoice-box-title {
+  color: #0c477f;
+  font-weight: bold;
+  font-size: 15px;
+}
+.email-box-when, .invoice-box-when {
+  color: #6b7280;
+  font-size: 11px;
+  margin-top: 3px;
+}
+.email-box-subject {
+  color: #374151;
+  font-size: 11px;
+  margin-top: 4px;
+}
+.email-box-body, .invoice-box-body {
+  padding: 0;
+  max-height: 380px;
+  overflow-y: auto;
+  font-size: 12px;
+}
+.email-box-body > div { margin: 0; }
 
-| Item | Action attendue |
-|------|-----------------|
-| Provider SMS (Odoo IAP) | Acheter crédits dans Settings > Technical > IAP |
-| Langue `en_US` | Activer dans Settings > Translations + repointer 11 templates EN |
-| SMTP outbound | Configurer serveur de courriel sortant |
-| DNS SPF/DKIM | Configurer pour `noreply@escadron.com` |
-| Désactiver redirections test | `escadron.test_redirect_email = "DISABLED"` + `escadron.test_sms_redirect_number = "DISABLED"` |
+/* Invoice document mock */
+.inv-doc {
+  padding: 14px;
+  font-family: sans-serif;
+  font-size: 11px;
+  color: #222;
+}
+.inv-doc-header {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 2px solid #0c477f;
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+}
+.inv-doc-logo {
+  color: #0c477f;
+  font-weight: bold;
+  font-size: 22px;
+  letter-spacing: 1px;
+}
+.inv-doc-num {
+  text-align: right;
+  font-size: 11px;
+}
+.inv-doc-bill {
+  background: #f9fafb;
+  padding: 8px;
+  border-radius: 4px;
+  margin-bottom: 10px;
+}
+.inv-doc-lines {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 10px;
+}
+.inv-doc-lines th {
+  background: #0c477f;
+  color: #fff;
+  padding: 6px;
+  font-size: 10px;
+  text-align: left;
+}
+.inv-doc-lines td {
+  padding: 8px;
+  border-bottom: 1px solid #e5e7eb;
+  vertical-align: top;
+}
+.inv-doc-lines small {
+  color: #6b7280;
+  font-size: 10px;
+}
+.inv-doc-totals {
+  width: 100%;
+  margin-left: auto;
+  margin-bottom: 10px;
+}
+.inv-doc-totals td {
+  padding: 4px 8px;
+  text-align: right;
+  font-size: 11px;
+}
+.inv-doc-totals td:first-child { color: #6b7280; }
+.inv-doc-grand td {
+  border-top: 2px solid #0c477f;
+  font-size: 13px !important;
+  padding-top: 6px !important;
+}
+.inv-doc-schedule {
+  background: #fff8e1;
+  padding: 8px;
+  border-radius: 4px;
+  margin-top: 10px;
+  border: 1px solid #ffe082;
+}
+.inv-doc-schedule-title {
+  font-weight: bold;
+  font-size: 11px;
+  margin-bottom: 6px;
+  color: #856404;
+}
+.inv-doc-schedule-table {
+  width: 100%;
+  font-size: 10px;
+  border-collapse: collapse;
+}
+.inv-doc-schedule-table th, .inv-doc-schedule-table td {
+  padding: 4px;
+  border-bottom: 1px solid #ffe082;
+}
+.inv-doc-pay {
+  text-align: center;
+  margin-top: 12px;
+}
+.inv-doc-pay-btn {
+  background: #10b981;
+  color: #fff;
+  padding: 6px 16px;
+  border-radius: 4px;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: bold;
+  display: inline-block;
+}
+</style>
 
-### 📅 Évolutions futures (non livrées)
+<div class="email-grid">
+<div class="email-box">
+<div class="email-box-header">
+<span class="email-badge"><b>T1</b></span>
+<div class="email-box-title">
+<div class="email-box-name">Confirmation de réception</div>
+<div class="email-box-when">📨 Auto à la soumission du form</div>
+<div class="email-box-subject">Sujet : <i>Inscription reçue — Escadron</i></div>
+</div>
+</div>
+<div class="email-box-body">
+<div style="background:#0c477f;color:#fff;padding:18px 24px;font-family:sans-serif;font-size:18px;font-weight:bold;">Inscription reçue</div><div style="font-family:sans-serif;font-size:14px;color:#333;padding:18px 24px;line-height:1.6;">
+<p>Bonjour,</p>
+<p>Nous avons bien reçu la demande d'inscription pour <b>Alex Bélanger</b> en <b>Hockey</b>.</p>
+<p>Notre équipe va examiner votre demande et vous reviendra rapidement avec les prochaines étapes.</p>
+<p>Merci de votre intérêt pour Escadron !</p>
+</div><div style="background:#f4f4f4;padding:12px 24px;font-family:sans-serif;font-size:12px;color:#666;">© Escadron — programme sport-études. Pour toute question : info@escadron.com<p style="margin-top:20px;font-size:13px;color:#666;border-top:1px solid #eee;padding-top:14px;">
+<b>Une erreur dans votre demande ?</b><br/>
+Vous pouvez la corriger via ce lien sécurisé :<br/>
+<a href="https://escadron.odoo.com/inscription/modifier?req=42&amp;token=42-20260502102345-123456" style="color:#0c477f;">Modifier ma demande</a>
+</p>
+</div>
+</div>
+</div>
+<div class="email-box">
+<div class="email-box-header">
+<span class="email-badge"><b>T2</b></span>
+<div class="email-box-title">
+<div class="email-box-name">Demande approuvée</div>
+<div class="email-box-when">📨 Staff clique « Approuver »</div>
+<div class="email-box-subject">Sujet : <i>Demande validée — facture d'évaluation jointe</i></div>
+</div>
+</div>
+<div class="email-box-body">
+<div style="background:#0c477f;color:#fff;padding:18px 24px;font-family:sans-serif;font-size:18px;font-weight:bold;">Demande validée — Frais d'évaluation</div><div style="font-family:sans-serif;font-size:14px;color:#333;padding:18px 24px;line-height:1.6;">
+<p>Bonjour,</p>
+<p>Bonne nouvelle ! La demande d'évaluation pour <b>[exemple]</b> a été acceptée.</p>
+<p>Veuillez acquitter la facture ci-jointe de <b>[exemple] $</b> afin de confirmer la participation à l'évaluation à <b>Collège Letendre</b>.</p>
+<p><a href="[exemple]" style="background:#d3072e;color:#fff;padding:10px 20px;text-decoration:none;display:inline-block;font-weight:bold;">Voir / payer la facture</a></p>
+<p>Merci !</p>
+</div><div style="background:#f4f4f4;padding:12px 24px;font-family:sans-serif;font-size:12px;color:#666;">© Escadron — programme sport-études. Pour toute question : info@escadron.com</div>
+</div>
+</div>
+<div class="email-box">
+<div class="email-box-header">
+<span class="email-badge"><b>T3</b></span>
+<div class="email-box-title">
+<div class="email-box-name">Paiement éval reçu</div>
+<div class="email-box-when">📨 Auto au paiement de la facture 50$</div>
+<div class="email-box-subject">Sujet : <i>Paiement reçu — Détails de l'évaluation</i></div>
+</div>
+</div>
+<div class="email-box-body">
+<div style="background:#0c477f;color:#fff;padding:18px 24px;font-family:sans-serif;font-size:18px;font-weight:bold;">Paiement reçu — Convocation à l'évaluation</div><div style="font-family:sans-serif;font-size:14px;color:#333;padding:18px 24px;line-height:1.6;">
+<p>Bonjour,</p>
+<p>Nous confirmons la réception du paiement pour les frais d'évaluation. Voici les détails de l'évaluation :</p>
+<ul>
+<li><b>Athlète :</b> [exemple]</li>
+<li><b>Sport :</b> [exemple]</li>
+<li><b>École :</b> Collège Letendre</li>
+<li><b>Date / heure :</b> [exemple]</li>
+<li><b>Adresse :</b> [exemple]</li>
+</ul>
+<p><b>Instructions :</b> [exemple]</p>
+<p>Bonne chance !</p>
+</div><div style="background:#f4f4f4;padding:12px 24px;font-family:sans-serif;font-size:12px;color:#666;">© Escadron — programme sport-études. Pour toute question : info@escadron.com</div>
+</div>
+</div>
+<div class="email-box">
+<div class="email-box-header">
+<span class="email-badge"><b>T4</b></span>
+<div class="email-box-title">
+<div class="email-box-name">Rappel D-2 évaluation</div>
+<div class="email-box-when">📨 Cron J-2 avant l'évaluation</div>
+<div class="email-box-subject">Sujet : <i>Rappel — Évaluation dans 2 jours</i></div>
+</div>
+</div>
+<div class="email-box-body">
+<div style="background:#0c477f;color:#fff;padding:18px 24px;font-family:sans-serif;font-size:18px;font-weight:bold;">Rappel — Évaluation dans 2 jours</div><div style="font-family:sans-serif;font-size:14px;color:#333;padding:18px 24px;line-height:1.6;">
+<p>Bonjour,</p>
+<p>Petit rappel : l'évaluation de <b>[exemple]</b> aura lieu dans 2 jours.</p>
+<ul>
+<li><b>Sport :</b> [exemple]</li>
+<li><b>École :</b> Collège Letendre</li>
+<li><b>Date / heure :</b> [exemple]</li>
+<li><b>Adresse :</b> [exemple]</li>
+</ul>
+<p><b>Important :</b> [exemple]</p>
+</div><div style="background:#f4f4f4;padding:12px 24px;font-family:sans-serif;font-size:12px;color:#666;">© Escadron — programme sport-études. Pour toute question : info@escadron.com</div>
+</div>
+</div>
+<div class="email-box">
+<div class="email-box-header">
+<span class="email-badge"><b>T5</b></span>
+<div class="email-box-title">
+<div class="email-box-name">Sélectionné(e)</div>
+<div class="email-box-when">📨 Staff clique « Marquer Sélectionné »</div>
+<div class="email-box-subject">Sujet : <i>Félicitations — vous êtes sélectionné !</i></div>
+</div>
+</div>
+<div class="email-box-body">
+<div style="background:#0c477f;color:#fff;padding:18px 24px;font-family:sans-serif;font-size:18px;font-weight:bold;">Félicitations — Sélectionné !</div><div style="font-family:sans-serif;font-size:14px;color:#333;padding:18px 24px;line-height:1.6;">
+<p>Bonjour,</p>
+<p>Excellente nouvelle ! <b>[exemple]</b> a été sélectionné pour intégrer l'équipe <b>[exemple]</b> à <b>Collège Letendre</b> pour la saison 2026-2027.</p>
+<p>Une facture pour les frais de saison sera émise prochainement avec un paiement en 3 versements.</p>
+<p>Bienvenue dans l'équipe Escadron !</p>
+</div><div style="background:#f4f4f4;padding:12px 24px;font-family:sans-serif;font-size:12px;color:#666;">© Escadron — programme sport-études. Pour toute question : info@escadron.com</div>
+</div>
+</div>
+<div class="email-box">
+<div class="email-box-header">
+<span class="email-badge"><b>T6</b></span>
+<div class="email-box-title">
+<div class="email-box-name">Non sélectionné(e)</div>
+<div class="email-box-when">📨 Staff clique « Refuser » ou « Non sélectionné »</div>
+<div class="email-box-subject">Sujet : <i>Résultat de l'évaluation Escadron</i></div>
+</div>
+</div>
+<div class="email-box-body">
+<div style="background:#0c477f;color:#fff;padding:18px 24px;font-family:sans-serif;font-size:18px;font-weight:bold;">Résultat de l'évaluation</div><div style="font-family:sans-serif;font-size:14px;color:#333;padding:18px 24px;line-height:1.6;">
+<p>Bonjour,</p>
+<p>Merci d'avoir participé à l'évaluation Escadron pour <b>[exemple]</b>.</p>
+<p>Nous regrettons de vous informer que votre candidature n'a pas été retenue cette année. La compétition était forte et nous saluons l'effort et l'engagement de votre enfant.</p>
+<p>Nous vous encourageons à poursuivre la pratique sportive et à postuler à nouveau l'an prochain.</p>
+<p>Bonne continuation !</p>
+</div><div style="background:#f4f4f4;padding:12px 24px;font-family:sans-serif;font-size:12px;color:#666;">© Escadron — programme sport-études. Pour toute question : info@escadron.com</div>
+</div>
+</div>
+<div class="email-box">
+<div class="email-box-header">
+<span class="email-badge"><b>T7</b></span>
+<div class="email-box-title">
+<div class="email-box-name">Facture saison émise</div>
+<div class="email-box-when">📨 Auto avec T5 (facture 1500$)</div>
+<div class="email-box-subject">Sujet : <i>Facture saison Escadron 2026-2027</i></div>
+</div>
+</div>
+<div class="email-box-body">
+<div style="background:#0c477f;color:#fff;padding:18px 24px;font-family:sans-serif;font-size:18px;font-weight:bold;">Facture — Saison 2026-2027</div><div style="font-family:sans-serif;font-size:14px;color:#333;padding:18px 24px;line-height:1.6;">
+<p>Bonjour,</p>
+<p>Voici la facture pour la saison <b>2026-2027</b> de <b>[exemple]</b> à <b>Collège Letendre</b>.</p>
+<p><b>Montant total :</b> [exemple] $</p>
+<p>Le paiement est échelonné en 3 versements (1 octobre, 15 janvier, 15 avril).</p>
+<p><a href="[exemple]" style="background:#d3072e;color:#fff;padding:10px 20px;text-decoration:none;display:inline-block;font-weight:bold;">Voir / payer la facture</a></p>
+</div><div style="background:#f4f4f4;padding:12px 24px;font-family:sans-serif;font-size:12px;color:#666;">© Escadron — programme sport-études. Pour toute question : info@escadron.com</div>
+</div>
+</div>
+<div class="email-box">
+<div class="email-box-header">
+<span class="email-badge"><b>T8a</b></span>
+<div class="email-box-title">
+<div class="email-box-name">Rappel pré-échéance J-10</div>
+<div class="email-box-when">📨 Cron 10j avant chaque échéance</div>
+<div class="email-box-subject">Sujet : <i>Rappel — Versement saison 2026-2027 dans 10 jours</i></div>
+</div>
+</div>
+<div class="email-box-body">
+<div style="background:#0c477f;color:#fff;padding:18px 24px;font-family:sans-serif;font-size:18px;font-weight:bold;">Rappel d'échéance — Saison 2026-2027</div>
+<div style="font-family:sans-serif;font-size:14px;color:#333;padding:18px 24px;line-height:1.6;">
+<p>Bonjour <t/>,</p>
 
-- Dashboard analytics (taux conversion, délais moyens, NPS)
-- Multi-sport pour 1 jeune (Hockey + Basketball avec 1 inscription)
-- Auto-renewal saison suivante (invitation pré-remplie aux Sélectionnés)
-- Intégration #fédération (Hockey Quebec, Baseball QC)
-- Saisie digitale des évaluations (app mobile coach scan code-barre)
-- Survey post-éval (NPS parents)
-- Politique de remboursement automatisée
+<p>Un rappel amical : un versement pour la saison Escadron <b>2026-2027</b> arrive à échéance dans <b>10 jours</b>.</p>
 
----
+<table style="width:100%;border-collapse:collapse;margin:18px 0;font-size:14px;">
+<tr style="background:#f0f7ff;"><td style="padding:10px;border:1px solid #ddd;width:40%;"><b>Athlète</b></td><td style="padding:10px;border:1px solid #ddd;">Alex Bélanger</td></tr>
+<tr><td style="padding:10px;border:1px solid #ddd;background:#f0f7ff;"><b>Montant à régler</b></td><td style="padding:10px;border:1px solid #ddd;font-size:18px;color:#0c477f;"><b>574.88 $</b></td></tr>
+<tr><td style="padding:10px;border:1px solid #ddd;background:#f0f7ff;"><b>Date d'échéance</b></td><td style="padding:10px;border:1px solid #ddd;"><b>2027-02-09</b></td></tr>
+</table>
 
-## 9. Sécurité & conformité
+<p>Vous pouvez consulter et régler la facture depuis votre espace personnel :</p>
+<p style="text-align:center;margin:24px 0;"><a href="https://escadron.odoo.com/mon-espace" style="background:#0c477f;color:#fff;padding:12px 24px;border-radius:4px;text-decoration:none;font-weight:bold;">Accéder à mon espace</a></p>
 
-| Aspect | Implémentation |
-|--------|----------------|
-| Authentification | Odoo standard + portail (group_portal) |
-| Mot de passe | Email d'invitation avec lien set-password (auth_signup) |
-| ACL portails | Record rules : un parent ne voit QUE ses athlètes (filtre `x_main_parent_id = user.partner_id.id`) |
-| Sensibilité médical | Lecture limitée au coach assigné + staff |
-| **Loi 25 (Québec)** | Consentements distincts CGV / Décharge / Photo-vidéo |
-| Anti-pourriel CASL | Consentement SMS explicite + mention STOP |
-| Tokens modify | Format ID-DateTime-Microseconds (~30 chars, hard-to-guess) |
-| Redirection test | TOUS les emails/SMS interceptés tant que prod pas activée |
+<p style="color:#666;font-size:12px;margin-top:30px;">Merci de votre confiance,<br/>L'équipe Escadron</p>
+</div>
+</div>
+</div>
+<div class="email-box">
+<div class="email-box-header">
+<span class="email-badge"><b>T8b</b></span>
+<div class="email-box-title">
+<div class="email-box-name">Rappel post-échéance</div>
+<div class="email-box-when">📨 Cron tous les 10j après échéance (×3 max)</div>
+<div class="email-box-subject">Sujet : <i>RAPPEL 1/3 — Versement saison en retard</i></div>
+</div>
+</div>
+<div class="email-box-body">
+<div style="background:#c2410c;color:#fff;padding:18px 24px;font-family:sans-serif;font-size:18px;font-weight:bold;">Versement en retard — Saison 2026-2027 (Rappel 1/3)</div>
+<div style="font-family:sans-serif;font-size:14px;color:#333;padding:18px 24px;line-height:1.6;">
+<p>Bonjour <t/>,</p>
 
----
+<p>Notre système indique qu'un versement pour la saison Escadron <b>2026-2027</b> n'a pas encore été reçu et est désormais en retard.</p>
+
+<table style="width:100%;border-collapse:collapse;margin:18px 0;font-size:14px;border:2px solid #c2410c;">
+<tr style="background:#fff7ed;"><td style="padding:10px;border:1px solid #ddd;width:40%;"><b>Athlète</b></td><td style="padding:10px;border:1px solid #ddd;">Alex Bélanger</td></tr>
+<tr><td style="padding:10px;border:1px solid #ddd;background:#fff7ed;"><b>Montant en retard</b></td><td style="padding:10px;border:1px solid #ddd;font-size:18px;color:#c2410c;"><b>574.88 $</b></td></tr>
+<tr><td style="padding:10px;border:1px solid #ddd;background:#fff7ed;"><b>Date d'échéance dépassée</b></td><td style="padding:10px;border:1px solid #ddd;color:#c2410c;"><b>2027-02-09</b></td></tr>
+<tr><td style="padding:10px;border:1px solid #ddd;background:#fff7ed;"><b>Nombre de jours de retard</b></td><td style="padding:10px;border:1px solid #ddd;"><b>5 jours</b></td></tr>
+</table>
+
+<p><b>Merci de régulariser cette situation sans délai.</b> Vous pouvez régler depuis votre espace personnel :</p>
+<p style="text-align:center;margin:24px 0;"><a href="https://escadron.odoo.com/mon-espace" style="background:#c2410c;color:#fff;padding:12px 24px;border-radius:4px;text-decoration:none;font-weight:bold;">Régler maintenant</a></p>
+
+<p style="font-size:12px;color:#666;border-top:1px solid #eee;padding-top:12px;margin-top:24px;">
+Si vous avez déjà effectué le paiement, veuillez ignorer ce message — il peut s'écouler 1 à 2 jours ouvrables avant que nous le recevions.<br/>
+Pour toute question ou difficulté de paiement, contactez-nous : <a href="mailto:info@escadron.com">info@escadron.com</a>
+</p>
+
+<p style="color:#666;font-size:12px;margin-top:18px;">L'équipe Escadron</p>
+</div>
+</div>
+</div>
+<div class="email-box">
+<div class="email-box-header">
+<span class="email-badge"><b>T9</b></span>
+<div class="email-box-title">
+<div class="email-box-name">Reçu paiement saison</div>
+<div class="email-box-when">📨 Auto à chaque versement saison reçu</div>
+<div class="email-box-subject">Sujet : <i>Paiement saison reçu — Escadron</i></div>
+</div>
+</div>
+<div class="email-box-body">
+<div style="background:#0c477f;color:#fff;padding:18px 24px;font-family:sans-serif;font-size:18px;font-weight:bold;">Paiement reçu — Saison 2026-2027</div><div style="font-family:sans-serif;font-size:14px;color:#333;padding:18px 24px;line-height:1.6;">
+<p>Bonjour,</p>
+<p>Nous confirmons la réception d'un paiement pour la saison <b>2026-2027</b> de <b>[exemple]</b>.</p>
+<p>Merci !</p>
+</div><div style="background:#f4f4f4;padding:12px 24px;font-family:sans-serif;font-size:12px;color:#666;">© Escadron — programme sport-études. Pour toute question : info@escadron.com</div>
+</div>
+</div>
+<div class="email-box">
+<div class="email-box-header">
+<span class="email-badge"><b>T_waitlist</b></span>
+<div class="email-box-title">
+<div class="email-box-name">Liste d'attente</div>
+<div class="email-box-when">📨 Staff clique « Mettre en liste d'attente »</div>
+<div class="email-box-subject">Sujet : <i>Liste d'attente — Saison 2026-2027</i></div>
+</div>
+</div>
+<div class="email-box-body">
+<div style="background:#0c477f;color:#fff;padding:18px 24px;font-family:sans-serif;font-size:18px;font-weight:bold;">Vous êtes sur la liste d'attente — Saison 2026-2027</div>
+<div style="font-family:sans-serif;font-size:14px;color:#333;padding:18px 24px;line-height:1.6;">
+<p>Bonjour Sophie Bélanger,</p>
+
+<p>Suite à l'évaluation de <b>Alex Bélanger</b> pour le sport <b>Hockey</b>, nous vous informons que votre candidature a été placée sur la <b>liste d'attente</b> pour la saison 2026-2027.</p>
+
+<p>Cela signifie que votre jeune répond aux critères mais que toutes les places disponibles sont actuellement attribuées. Si une place se libère (désistement, etc.), vous serez automatiquement contacté(e) en suivant l'ordre de priorité.</p>
+
+<table style="width:100%;border-collapse:collapse;margin:18px 0;font-size:13px;">
+<tr><td style="border:1px solid #ddd;padding:10px;background:#f0f7ff;width:50%;"><b>Position</b></td><td style="border:1px solid #ddd;padding:10px;"><b>2</b> sur la liste pour Hockey — Collège Letendre</td></tr>
+<tr><td style="border:1px solid #ddd;padding:10px;background:#f0f7ff;"><b>Date d'évaluation</b></td><td style="border:1px solid #ddd;padding:10px;">[exemple]</td></tr>
+</table>
+
+<p style="font-size:12px;color:#666;background:#fff8e1;padding:10px;border-radius:4px;">
+<b>Note importante :</b> les frais d'évaluation de 50 $ déjà acquittés ne sont pas remboursables, conformément à nos conditions générales.
+</p>
+
+<p style="margin-top:20px;">Suivez votre statut depuis votre espace personnel :</p>
+<p style="text-align:center;margin:24px 0;"><a href="https://escadron.odoo.com/mon-espace" style="background:#0c477f;color:#fff;padding:12px 24px;border-radius:4px;text-decoration:none;font-weight:bold;">Mon espace parent</a></p>
+
+<p style="color:#666;font-size:12px;">Cordialement,<br/>L'équipe Escadron</p>
+</div>
+</div>
+</div>
+</div>
+
+## 9. 💰 Exemples de factures
+
+
+
+<p>Les deux factures émises automatiquement par le système, telles que reçues par le parent dans son portail.</p>
+<div class="invoice-grid">
+
+<!-- Facture évaluation 50$ -->
+<div class="invoice-box">
+<div class="invoice-box-header">
+<div class="invoice-box-title">Facture d'évaluation</div>
+<div class="invoice-box-when">📨 Émise auto au bouton « Approuver »</div>
+</div>
+<div class="invoice-box-body">
+<div class="inv-doc">
+<div class="inv-doc-header">
+<div class="inv-doc-logo">ESCADRON</div>
+<div class="inv-doc-num">Facture <b>INV/2026/00005</b><br/>Date : 2 mai 2026<br/>Échéance : 16 mai 2026</div>
+</div>
+<div class="inv-doc-bill">
+<div><b>Facturé à :</b><br/>Sophie Bélanger<br/>123 rue de l'Érable<br/>Laval, QC H7N 2A4</div>
+</div>
+<table class="inv-doc-lines">
+<tr><th>Description</th><th>Qté</th><th>Prix unit.</th><th>Montant</th></tr>
+<tr><td>Évaluation Escadron 2026-2027 — Hockey<br/><small>Frais d'évaluation pour Alex Bélanger</small></td><td>1</td><td>50.00 $</td><td>50.00 $</td></tr>
+</table>
+<table class="inv-doc-totals">
+<tr><td>Sous-total</td><td>50.00 $</td></tr>
+<tr><td>TPS (5%)</td><td>2.50 $</td></tr>
+<tr><td>TVQ (9.975%)</td><td>4.99 $</td></tr>
+<tr class="inv-doc-grand"><td><b>Total à payer</b></td><td><b>57.49 $</b></td></tr>
+</table>
+<div class="inv-doc-pay">
+<a href="#" class="inv-doc-pay-btn">💳 Payer cette facture</a>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Facture saison 1500$ avec 3 versements -->
+<div class="invoice-box">
+<div class="invoice-box-header">
+<div class="invoice-box-title">Facture saison (3 versements)</div>
+<div class="invoice-box-when">📨 Émise auto au bouton « Marquer Sélectionné »</div>
+</div>
+<div class="invoice-box-body">
+<div class="inv-doc">
+<div class="inv-doc-header">
+<div class="inv-doc-logo">ESCADRON</div>
+<div class="inv-doc-num">Facture <b>INV/2026/00006</b><br/>Date : 22 août 2026<br/>Conditions : 3 versements</div>
+</div>
+<div class="inv-doc-bill">
+<div><b>Facturé à :</b><br/>Sophie Bélanger<br/>123 rue de l'Érable<br/>Laval, QC H7N 2A4</div>
+</div>
+<table class="inv-doc-lines">
+<tr><th>Description</th><th>Qté</th><th>Prix unit.</th><th>Montant</th></tr>
+<tr><td>Saison Escadron 2026-2027 — Hockey<br/><small>Frais de saison pour Alex Bélanger — Collège Letendre</small></td><td>1</td><td>1500.00 $</td><td>1500.00 $</td></tr>
+</table>
+<table class="inv-doc-totals">
+<tr><td>Sous-total</td><td>1500.00 $</td></tr>
+<tr><td>TPS (5%)</td><td>75.00 $</td></tr>
+<tr><td>TVQ (9.975%)</td><td>149.63 $</td></tr>
+<tr class="inv-doc-grand"><td><b>Total</b></td><td><b>1724.63 $</b></td></tr>
+</table>
+<div class="inv-doc-schedule">
+<div class="inv-doc-schedule-title">📅 Échéancier de paiement</div>
+<table class="inv-doc-schedule-table">
+<tr><th>#</th><th>Date d'échéance</th><th>Montant</th></tr>
+<tr><td>1/3</td><td>20 nov. 2026 (J+90)</td><td>574.92 $</td></tr>
+<tr><td>2/3</td><td>4 mars 2027 (J+195)</td><td>574.85 $</td></tr>
+<tr><td>3/3</td><td>4 juin 2027 (J+285)</td><td>574.86 $</td></tr>
+</table>
+</div>
+<div class="inv-doc-pay">
+<a href="#" class="inv-doc-pay-btn">💳 Payer le 1er versement</a>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+
 
 ## 10. Annexe technique
 
@@ -423,4 +889,4 @@ Architecture, développement et documentation : Denis St-Germain (Decizif) avec 
 
 ---
 
-*Dernière mise à jour : 2026-05-02 — Phase 6 livrée*
+*Dernière mise à jour : 2026-05-03 — Exemples visuels emails + factures ajoutés*
