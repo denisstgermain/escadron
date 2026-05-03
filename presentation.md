@@ -341,7 +341,160 @@ erDiagram
 ---
 
 
-## 8. 📧 Exemples de communications
+
+## 8. 👥 Détail des portails
+
+Le système Escadron offre **deux portails distincts** accessibles via courriel et mot de passe : un pour les parents (visualisation et gestion de leur dossier), un pour les coachs (préparation des évaluations). Voici en détail ce que chacun voit.
+
+> 🔐 **Comment se connecter** : rendez-vous sur [escadron.odoo.com/web/login](https://escadron.odoo.com/web/login). Le compte est créé **automatiquement** lorsque le staff approuve une demande (parent) ou lorsqu'un coach est ajouté à une équipe. Un courriel d'invitation est envoyé avec un lien pour définir le mot de passe. Pour obtenir un compte de démonstration, contactez l'administrateur Escadron.
+
+<style>
+/* Portal mockup boxes */
+.portal-grid { display: grid; grid-template-columns: 1fr; gap: 24px; margin-top: 20px; }
+.portal-box { background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+.portal-box-header { background: linear-gradient(135deg, #0c477f, #063459); color: #fff; padding: 16px 20px; }
+.portal-box-icon { font-size: 28px; vertical-align: middle; margin-right: 8px; }
+.portal-box-title { font-size: 18px; font-weight: bold; display: inline-block; vertical-align: middle; }
+.portal-box-url { display: block; font-size: 13px; opacity: 0.9; margin-top: 4px; font-family: monospace; }
+.portal-box-caption { display: block; font-size: 11px; opacity: 0.8; margin-top: 6px; }
+.portal-box-content { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 20px; }
+@media (max-width: 768px) { .portal-box-content { grid-template-columns: 1fr; } }
+.portal-mockup { background: #f3f4f6; border: 1px solid #e5e7eb; border-radius: 4px; padding: 12px; font-size: 11px; }
+.portal-mockup-header { color: #0c477f; font-weight: bold; font-size: 13px; margin-bottom: 8px; }
+.portal-mockup-card { background: #fff; border: 1px solid #d1d5db; border-radius: 4px; padding: 8px; margin-bottom: 6px; }
+.portal-mockup-card-title { color: #0c477f; font-weight: bold; font-size: 11px; }
+.portal-mockup-meta { color: #6b7280; font-size: 10px; margin-top: 2px; }
+.portal-mockup-badge { background: #d1ecf1; color: #0c5460; padding: 2px 6px; border-radius: 4px; font-size: 9px; font-weight: bold; display: inline-block; }
+.portal-mockup-timeline { display: flex; align-items: center; gap: 4px; margin: 6px 0; font-size: 9px; color: #6b7280; }
+.portal-mockup-dot { width: 8px; height: 8px; border-radius: 50%; background: #0f5132; display: inline-block; }
+.portal-mockup-row { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px dashed #e5e7eb; font-size: 10px; }
+.portal-mockup-btn { background: #0c477f; color: #fff; padding: 3px 10px; border-radius: 3px; font-size: 10px; display: inline-block; }
+.portal-functions { border: 1px solid #e5e7eb; border-radius: 4px; padding: 0; font-size: 12px; }
+.portal-functions h4 { color: #0c477f; margin: 0; padding: 10px 14px; background: #f9fafb; border-bottom: 1px solid #e5e7eb; font-size: 13px; }
+.portal-functions table { width: 100%; border-collapse: collapse; }
+.portal-functions td { padding: 6px 14px; border-bottom: 1px solid #f0f0f0; font-size: 11px; vertical-align: top; }
+.portal-functions td:first-child { width: 35%; font-weight: bold; color: #0c477f; }
+.portal-login-banner { background: #fff8e1; border: 1px solid #ffe082; border-radius: 6px; padding: 14px 20px; margin: 20px 0; font-size: 13px; }
+.portal-login-banner b { color: #856404; }
+</style>
+
+
+
+<div class="portal-grid">
+
+<!-- Box 1 — Portail parent -->
+<div class="portal-box">
+<div class="portal-box-header">
+<span class="portal-box-icon">🏠</span>
+<span class="portal-box-title">Portail parent</span>
+<span class="portal-box-url">https://escadron.odoo.com/mon-espace</span>
+<span class="portal-box-caption">Accessible aux parents avec compte portail (créé auto à l'approbation de la demande)</span>
+</div>
+<div class="portal-box-content">
+
+<div class="portal-mockup">
+<div class="portal-mockup-header">Bonjour Sophie Bélanger</div>
+<div style="font-size:10px;color:#6b7280;margin-bottom:8px;">Voici les informations de vos athlètes inscrits chez Escadron.</div>
+<div class="portal-mockup-card">
+<div><span class="portal-mockup-card-title">Alex Bélanger</span> <span class="portal-mockup-badge" style="background:#0c477f;color:#fff;font-family:monospace;margin-left:6px;">ATH-2026-0010</span></div>
+<div class="portal-mockup-meta"><b>Sport:</b> Hockey | <b>École:</b> Collège Letendre | <b>Né(e):</b> 2010-08-12</div>
+<div style="margin:6px 0;"><span class="portal-mockup-badge" style="background:#d1e7dd;color:#0f5132;">SÉLECTIONNÉ(E)</span></div>
+<div class="portal-mockup-timeline">
+<span class="portal-mockup-dot"></span>Inscrite → <span class="portal-mockup-dot"></span>Validée → <span class="portal-mockup-dot"></span>Payée → <span class="portal-mockup-dot"></span>Sélectionné(e)
+</div>
+<div style="border-top:1px dashed #ddd;padding-top:6px;margin-top:6px;">
+<div style="font-weight:bold;font-size:10px;color:#0c477f;">📅 PLAGE D'ÉVALUATION</div>
+<div style="font-size:10px;">Sam 18 juillet 2026, 11h00 → 13h00<br/>Collège Letendre, 1000 boul. Letendre, Laval</div>
+</div>
+<div style="border-top:1px dashed #ddd;padding-top:6px;margin-top:6px;">
+<div style="font-weight:bold;font-size:10px;color:#0c477f;">💰 FACTURES</div>
+<div class="portal-mockup-row"><span>INV/2026/00005 — Éval 50$<br/><span style="font-size:9px;color:#0f5132;">✓ Payée</span></span><span class="portal-mockup-btn">Voir</span></div>
+<div class="portal-mockup-row" style="border:0;"><span>INV/2026/00006 — Saison 1500$<br/><span style="font-size:9px;color:#856404;">⏳ À payer</span></span><span class="portal-mockup-btn" style="background:#10b981;">Payer</span></div>
+</div>
+<div style="border-top:1px dashed #ddd;padding-top:6px;margin-top:6px;">
+<div style="font-weight:bold;font-size:10px;color:#0c477f;">📎 DOCUMENTS</div>
+<div class="portal-mockup-row"><span>Acte de naissance <span style="color:#0f5132;">✓</span></span><span class="portal-mockup-btn">Remplacer</span></div>
+<div class="portal-mockup-row" style="border:0;"><span>Certificat médical <span style="color:#856404;">⏳</span></span><span class="portal-mockup-btn">Téléverser</span></div>
+</div>
+</div>
+</div>
+
+<div class="portal-functions">
+<h4>📋 Fonctions disponibles</h4>
+<table>
+<tr><td>En-tête personnalisé</td><td>« Bonjour [nom du parent] »</td></tr>
+<tr><td>Liste athlètes liés</td><td>Une carte par enfant (parent 1 OU parent 2)</td></tr>
+<tr><td>Code athlète unique</td><td>Badge ATH-2026-NNNN scannable</td></tr>
+<tr><td>Métadonnées</td><td>Sport, école validée, date de naissance</td></tr>
+<tr><td>Statut courant</td><td>Badge coloré (5 stages)</td></tr>
+<tr><td>Timeline visuelle</td><td>4 étapes : Inscrite → Validée → Payée → Résultat</td></tr>
+<tr><td>Plage d'évaluation</td><td>Date, heure, école, adresse</td></tr>
+<tr><td>Factures liées</td><td>Liste avec montant, statut, bouton « Payer »</td></tr>
+<tr><td>📎 Documents (4)</td><td>Acte naissance, certif médical, photo, carte santé — Téléverser/Remplacer</td></tr>
+<tr><td>Messages contextuels</td><td>Encart jaune si stage 1, encart rouge si non sélectionné</td></tr>
+<tr><td>Liens portail</td><td>Toutes mes factures, Mot de passe, Déconnexion</td></tr>
+</table>
+</div>
+
+</div>
+</div>
+
+<!-- Box 2 — Portail coach -->
+<div class="portal-box">
+<div class="portal-box-header">
+<span class="portal-box-icon">👨‍🏫</span>
+<span class="portal-box-title">Portail coach</span>
+<span class="portal-box-url">https://escadron.odoo.com/espace-coach</span>
+<span class="portal-box-caption">Accessible aux coachs (head + assistants) avec compte portail (créé auto à l'ajout dans une équipe)</span>
+</div>
+<div class="portal-box-content">
+
+<div class="portal-mockup">
+<div class="portal-mockup-header">Espace Coach</div>
+<div style="font-size:10px;color:#6b7280;margin-bottom:8px;">Bonjour <b>Marc Lapointe</b>. <b>3</b> plage(s) assignée(s) sur <b>1</b> équipe.</div>
+<div class="portal-mockup-card">
+<div class="portal-mockup-card-title">Hockey @ Collège Letendre</div>
+<div class="portal-mockup-meta">📅 Sam 18 juillet 2026, 15h00 → 17h00</div>
+<div class="portal-mockup-meta">📍 1000 boul. Letendre, Laval</div>
+<div style="margin:6px 0;"><span class="portal-mockup-badge" style="background:#f0f7ff;color:#0c477f;">5 athlètes</span> <span class="portal-mockup-badge" style="background:#f0f7ff;color:#0c477f;margin-left:4px;">Capacité : 6</span></div>
+<table style="width:100%;border-collapse:collapse;font-size:10px;margin-top:6px;">
+<tr style="background:#0c477f;color:#fff;">
+<th style="padding:3px;text-align:left;">#</th><th style="padding:3px;text-align:left;">Code</th><th style="padding:3px;text-align:left;">Nom</th><th style="padding:3px;text-align:left;">Naiss.</th>
+</tr>
+<tr><td style="padding:3px;">1</td><td style="padding:3px;font-family:monospace;">ATH-2026-0010</td><td style="padding:3px;"><b>Alex Bélanger</b></td><td style="padding:3px;">2010-08-12</td></tr>
+<tr><td style="padding:3px;">2</td><td style="padding:3px;font-family:monospace;">ATH-2026-0015</td><td style="padding:3px;"><b>Léa Côté</b></td><td style="padding:3px;">2012-06-09</td></tr>
+<tr><td style="padding:3px;color:#888;" colspan="4">... 3 autres athlètes</td></tr>
+</table>
+<div style="margin-top:8px;">
+<span class="portal-mockup-btn" style="background:#0c477f;">📄 Liste de présence</span>
+<span class="portal-mockup-btn" style="background:#fff;color:#0c477f;border:1px solid #0c477f;margin-left:4px;">📋 Fiches d'évaluation</span>
+</div>
+</div>
+</div>
+
+<div class="portal-functions">
+<h4>📋 Fonctions disponibles</h4>
+<table>
+<tr><td>En-tête personnalisé</td><td>« Bonjour [nom du coach] »</td></tr>
+<tr><td>Compteur résumé</td><td>Nb plages assignées + nb équipes</td></tr>
+<tr><td>Liste plages assignées</td><td>Toutes plages où coach = head OU asst1 OU asst2</td></tr>
+<tr><td>Détails par plage</td><td>Sport, école, date/heure, adresse, capacité</td></tr>
+<tr><td>Tableau athlètes</td><td>Code, nom, naissance, position, parent</td></tr>
+<tr><td>📄 Liste de présence (PDF)</td><td>1 page/plage avec code-barre Code128</td></tr>
+<tr><td>📋 Fiches d'évaluation (PDF)</td><td>1 page/athlète + bloc rouge INFO MÉDICALE</td></tr>
+<tr><td>Liens portail</td><td>Mot de passe, Déconnexion</td></tr>
+<tr><td>Sécurité</td><td>Coach voit UNIQUEMENT ses propres plages (record rule)</td></tr>
+</table>
+</div>
+
+</div>
+</div>
+
+</div>
+
+> **Note de sécurité** : chaque utilisateur portail ne voit QUE ses propres données (filtre sur `x_main_parent_id`/`x_parent2_id` pour parent ; `x_escadron_team_season` pour coach). Mots de passe gérés par Odoo standard, jamais stockés en clair.
+
+## 9. 📧 Exemples de communications
 
 Voici un aperçu visuel de chaque communication automatisée envoyée par le système. Toutes existent aussi en version EN (à activer dans Odoo).
 
@@ -771,7 +924,7 @@ Pour toute question ou difficulté de paiement, contactez-nous : <a href="mailto
 </div>
 </div>
 
-## 9. 💰 Exemples de factures
+## 10. 💰 Exemples de factures
 
 
 
@@ -854,7 +1007,7 @@ Pour toute question ou difficulté de paiement, contactez-nous : <a href="mailto
 </div>
 
 
-## 10. Annexe technique
+## 11. Annexe technique
 
 ### Versions
 - **Odoo** : SaaS 19.2 Enterprise (`saas~19.2+e`)
@@ -889,4 +1042,4 @@ Architecture, développement et documentation : Denis St-Germain (Decizif) avec 
 
 ---
 
-*Dernière mise à jour : 2026-05-03 — Exemples visuels emails + factures ajoutés*
+*Dernière mise à jour : 2026-05-03 — Section détail des portails ajoutée*
